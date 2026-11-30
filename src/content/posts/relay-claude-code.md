@@ -2,6 +2,7 @@
 title: "接入中转站 ②：在 Claude Code 中使用 429ONE"
 description: "用 CC Switch 将 Claude Code 的请求转换成中转站支持的协议，配置模型映射，并验证实际用到的供应商。"
 pubDate: 2026-11-25
+seriesOrder: 2
 tags: ["中转站接入", "Claude Code", "CC Switch"]
 ---
 

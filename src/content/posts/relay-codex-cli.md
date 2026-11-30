@@ -2,6 +2,7 @@
 title: "接入中转站 ③：给 Codex CLI 添加 429ONE 供应商"
 description: "用 config.toml 注册中转站，按次选择模型和供应商，保留原有 Codex 登录与默认设置。"
 pubDate: 2026-11-25
+seriesOrder: 3
 tags: ["中转站接入", "Codex CLI"]
 ---
 

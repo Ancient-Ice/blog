@@ -2,7 +2,7 @@
 title: "CC Switch 使用指南：给 Claude Code 换一个模型供应商"
 description: "用 CC Switch 给 Claude Code 切换供应商，或接入 DeepSeek Harness，在新会话里验证模型。"
 pubDate: 2026-11-24
-tags: ["CC Switch", "Claude Code", "DeepSeek Harness"]
+tags: ["CC Switch", "Claude Code", "DeepSeek Harness", "入门教程"]
 ---
 
 假设你平时用 Claude 官方账号写代码，今天想在同一个终端里试试另一家供应商提供的模型。两边的登录方式、接口地址和模型名称可能都不同。试用结束后，你还得记得怎么切回来。CC Switch 就是为这种场景准备的。
@@ -64,21 +64,9 @@ DeepSeek Harness（命令名 `dsh`）是 DeepSeek 的开源智能体工具，可
 - **有第三方供应商的 API Key**：在同一个 Harness 页面点击 **＋**，选择与密钥匹配的供应商预设，填写密钥并核对模型 ID。保存后确认卡片位于「已添加」列表；若仍显示「添加」，点击它。你可以同时添加多家供应商，随后在 Harness 里按名称选模型。
 - **已有 DeepSeek 官方 API Key**：直接进行下一步，启动 Harness 后打开 **设置 → 模型 → DeepSeek API**，填入密钥并保存。这个入口适合想使用自己 API 账户额度的读者。[Harness 模型配置指南](https://github.com/deepseek-ai/DeepSeek-Harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/docs/user/guide/providers.zh.md)
 
-### 3. 打开工作区，验证第一次请求
+### 3. 在 Harness 中选用刚添加的模型
 
-在你想阅读的项目目录里打开终端，启动网页版：
-
-```shell
-dsh web
-```
-
-浏览器通常会自动打开；也可以访问终端打印的地址，默认是 `http://127.0.0.1:3080`。点 **「选择工作区」**，添加并选中当前项目目录，然后新建会话。在模型选择器中选中刚接入的供应商和模型，再发送：
-
-> 请列出当前项目根目录中的三个文件或目录，简单说明它们的用途。只读取，不修改文件。
-
-把回答中的文件名和本地目录对照一下。若输入框不可用，先检查是否选中了工作区和模型；若能发送但返回 401，则回到刚才采用的登录或密钥入口检查凭据。你也可以先用一个只有 README 的目录练习，把提示改成「用一句话概括 README」。[Harness 网页版操作指南](https://github.com/deepseek-ai/DeepSeek-Harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/docs/user/guide/index.zh.md)
-
-**想切回原模型时**，在 Harness 里新建会话并选回原模型即可。已经发送过请求的会话会保留自己的模型记录。结束本次本地预览时，在运行 `dsh web` 的终端按 `Ctrl+C`。
+在项目目录打开终端，运行 `dsh web`。在浏览器里选好工作区，新建会话，在模型选择器里点刚才添加的供应商和模型，再发送「只回复 OK」。想切回原模型时，可以新建会话再选一次。如果你还没打开过 Harness，可以跟着[工作区练习](/posts/relay-deepseek-harness/#4-用刚才那份文件验证工作区和模型)对照操作。
 
 ## 如果 Claude Code 的第一条请求失败
 

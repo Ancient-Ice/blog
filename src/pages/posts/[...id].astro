@@ -1,17 +1,18 @@
 ---
 import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
-import { publishedPosts, tagPath } from '../../posts';
+import { publishedPosts, sectionFor, tagPath } from '../../posts';
 export async function getStaticPaths() {
   return (await publishedPosts()).map(post => ({ params: { id: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const section = sectionFor(post.data.tags);
 const date = post.data.pubDate.toISOString().slice(0,10);
 ---
 <Page title={post.data.title} description={post.data.description}>
   <article>
-    <a href="/">← 教程笔记</a>
+    <a href={'/#' + section.id}>← {section.label}目录</a>
     <h1>{post.data.title}</h1>
     <time datetime={date}>{date}</time>
     <div class="tags">{post.data.tags.map(tag => <a href={tagPath(tag)}>{tag}</a>)}</div>

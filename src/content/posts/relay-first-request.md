@@ -2,6 +2,7 @@
 title: "接入中转站 ①：先用一个请求确认地址、密钥和模型"
 description: "从认识 API 密钥开始，在 Windows、Mac 或手机上找到模型，发出第一条消息，再选适合自己的工具。"
 pubDate: 2026-11-25
+seriesOrder: 1
 tags: ["中转站接入"]
 ---
 

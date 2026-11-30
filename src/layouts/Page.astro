@@ -29,9 +29,9 @@ const { title, description } = Astro.props;
   .tags { display:flex; gap:10px; flex-wrap:wrap; }
   .tags a { background:#e7eee3; border-radius:3px; padding:2px 9px; font-size:.85rem; text-decoration:none; }
   .entry { padding:26px 0; border-top:1px solid var(--line); }
-  .entry h2 { margin:8px 0; }
-  .entry h2 a { color:var(--ink); text-decoration:none; }
-  .entry h2 a:hover { text-decoration:underline; }
+  .entry-title { margin:8px 0; font-size:clamp(21px,3vw,26px); }
+  .entry-title a { color:var(--ink); text-decoration:none; }
+  .entry-title a:hover { text-decoration:underline; }
   article { max-width:740px; margin:auto; overflow-wrap:anywhere; }
   article h1 { font-size:clamp(30px,5vw,47px); }
   .body { margin-top:32px; border-top:1px solid var(--line); padding-top:12px; }

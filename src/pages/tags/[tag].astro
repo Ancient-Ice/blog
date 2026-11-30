@@ -1,16 +1,20 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Entry from '../../components/Entry.astro';
-import { publishedPosts } from '../../posts';
+import { bySeriesOrder, publishedPosts } from '../../posts';
 export async function getStaticPaths() {
   const posts = await publishedPosts();
   const tags = [...new Set(posts.flatMap(post => post.data.tags))];
-  return tags.map(tag => ({ params: { tag }, props: { tag, posts: posts.filter(post => post.data.tags.includes(tag)) } }));
+  return tags.map(tag => {
+    const entries = posts.filter(post => post.data.tags.includes(tag));
+    if (tag === '中转站接入') entries.sort(bySeriesOrder);
+    return { params: { tag }, props: { tag, posts: entries } };
+  });
 }
 const { tag, posts } = Astro.props;
 ---
-<Page title={tag} description={tag + ' 相关教程'}>
-  <a href="/">← 全部教程</a>
+<Page title={tag} description={tag + ' 相关文章'}>
+  <a href="/">← 文章目录</a>
   <h1>{tag}</h1>
   {posts.map(post => <Entry post={post} />)}
 </Page>

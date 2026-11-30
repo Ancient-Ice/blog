@@ -2,6 +2,7 @@
 title: "接入中转站 ④：在 DeepSeek Harness 网页版添加 429ONE 模型"
 description: "用自定义模型 API 填写基础地址、选择协议，验证工作区会话并恢复原模型。"
 pubDate: 2026-11-25
+seriesOrder: 4
 tags: ["中转站接入", "DeepSeek Harness"]
 ---
 

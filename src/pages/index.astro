@@ -1,10 +1,34 @@
 ---
 import Page from '../layouts/Page.astro';
 import Entry from '../components/Entry.astro';
-import { publishedPosts } from '../posts';
+import { bySeriesOrder, publishedPosts, sectionFor, sections } from '../posts';
+
 const posts = await publishedPosts();
+const groups = sections.map(section => {
+  const entries = posts.filter(post => sectionFor(post.data.tags).id === section.id);
+  if (section.id === 'relay') entries.sort(bySeriesOrder);
+  return { ...section, entries };
+}).filter(group => group.entries.length);
 ---
-<Page title="教程笔记" description="429ONE Blog 的工具使用指南与开发笔记">
-  <h1>教程笔记</h1>
-  {posts.map(post => <Entry post={post} />)}
+<Page title="文章目录" description="浏览 429ONE Blog 的工具入门教程和中转站接入指南。">
+  <h1>文章目录</h1>
+  <nav class="directory-nav" aria-label="按栏目浏览">
+    {groups.map(group => <a href={'#' + group.id}>{group.label} <small>{group.entries.length} 篇</small></a>)}
+  </nav>
+  {groups.map(group => (
+    <section id={group.id} class="directory-section" aria-labelledby={group.id + '-title'}>
+      <h2 id={group.id + '-title'}>{group.label}</h2>
+      {group.id === 'relay' && <p class="reading-note">先用第 ① 篇验证密钥和模型，再选择与你的客户端对应的教程。</p>}
+      {group.entries.map(post => <Entry post={post} heading="h3" />)}
+    </section>
+  ))}
 </Page>
+<style>
+  .directory-nav { display:flex; flex-wrap:wrap; gap:8px 22px; padding:12px 0; border-block:1px solid var(--line); }
+  .directory-nav a { padding:4px 0; font-weight:600; text-decoration:none; }
+  .directory-nav a:hover { text-decoration:underline; }
+  .directory-nav small { font-weight:400; color:#536a62; }
+  .directory-section { margin-top:2.75rem; scroll-margin-top:1rem; }
+  .directory-section > h2 { margin:0 0 .85rem; font-size:clamp(26px,4vw,34px); }
+  .reading-note { margin:-.25rem 0 1rem; color:#445f54; }
+</style>
